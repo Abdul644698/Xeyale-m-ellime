@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abdulrəhmandan Xəyalə Müəllimə Xüsusi</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Poppins:wght@300;400;600&display=swap');
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #000;
+            font-family: 'Poppins', sans-serif;
+            overflow: hidden;
+            perspective: 1000px;
+        }
+
+        .stars-container {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle at center, #1b2735 0%, #090a0f 100%);
+            z-index: -1;
+        }
+
+        .mega-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            padding: 50px;
+            border-radius: 40px;
+            text-align: center;
+            width: 550px;
+            box-shadow: 0 0 50px rgba(108, 92, 231, 0.3);
+            animation: cardEntrance 1.5s ease-out;
+            position: relative;
+        }
+
+        @keyframes cardEntrance {
+            from { opacity: 0; transform: scale(0.8) rotateY(-20deg); }
+            to { opacity: 1; transform: scale(1) rotateY(0deg); }
+        }
+
+        h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 26px;
+            background: linear-gradient(90deg, #00d2ff, #928dab);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+        }
+
+        /* Coin Box və Ürəyin birgə dizaynı */
+        .header-status {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .coin-box {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 20px;
+            color: #f1c40f;
+            text-shadow: 0 0 15px rgba(241, 196, 15, 0.5);
+            padding: 15px 25px;
+            border: 1px solid rgba(241, 196, 15, 0.3);
+            border-radius: 20px;
+            background: rgba(241, 196, 15, 0.05);
+            flex-grow: 1;
+        }
+
+        .btn-final {
+            background: #ff0080;
+            width: 60px;
+            height: 60px;
+            border-radius: 20px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 25px;
+            box-shadow: 0 0 20px #ff0080;
+            transition: 0.3s;
+            animation: pulseBeat 1.5s infinite;
+        }
+
+        @keyframes pulseBeat {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); box-shadow: 0 0 35px #ff0080; }
+            100% { transform: scale(1); }
+        }
+
+        .btn-final:hover { transform: rotate(10deg) scale(1.2); background: #ff4757; }
+
+        .btn-gift {
+            width: 100%;
+            padding: 18px;
+            margin: 12px 0;
+            border: none;
+            border-radius: 15px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.4s;
+            border-left: 4px solid #00d2ff;
+            text-align: left;
+        }
+
+        .btn-gift:hover:not(:disabled) {
+            background: rgba(0, 210, 255, 0.2);
+            transform: translateX(10px);
+            box-shadow: -5px 0 20px rgba(0, 210, 255, 0.4);
+        }
+
+        .btn-gift:disabled {
+            border-left-color: #555;
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        #display-msg {
+            margin-top: 20px;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 20px;
+            border: 1px solid #00d2ff;
+            font-size: 15px;
+            line-height: 1.6;
+            display: none;
+            color: #e0e0e0;
+            animation: neonPulse 2s infinite alternate;
+        }
+
+        @keyframes neonPulse {
+            from { box-shadow: 0 0 10px rgba(0, 210, 255, 0.2); }
+            to { box-shadow: 0 0 25px rgba(0, 210, 255, 0.5); }
+        }
+
+        .mega-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.95);
+            display: none; justify-content: center; align-items: center;
+            z-index: 9999;
+        }
+
+        .mega-modal {
+            background: linear-gradient(135deg, #0f0c29, #302b63);
+            padding: 60px; border-radius: 40px; text-align: center;
+            border: 2px solid #ff0080;
+            box-shadow: 0 0 100px rgba(255, 0, 128, 0.4);
+            max-width: 700px;
+        }
+
+        .mega-modal h2 { font-family: 'Orbitron', sans-serif; color: #ff0080; margin-bottom: 30px; }
+        .mega-modal p { font-size: 20px; line-height: 1.8; color: #fff; }
+
+    </style>
+</head>
+<body>
+
+<div class="stars-container"></div>
+
+<div class="mega-card">
+    <div id="login-zone">
+        <h1>Hörmətli Xəyalə Müəllimə</h1>
+        <p style="color: #aaa; margin-bottom: 30px;">Bu rəqəmsal dünya şagirdiniz Abdulrəhman tərəfindən Sizə özəl inşa edilmişdir.</p>
+        <button class="btn-gift" style="text-align: center; border: 1px solid #00d2ff;" onclick="init()">Hörmətli Müəllimə, Giriş Edin</button>
+    </div>
+
+    <div id="main-zone" style="display: none;">
+        <h1>Hörmət Paneli</h1>
+        
+        <div class="header-status">
+            <div class="coin-box"><span id="coin-val">60</span> Hörmət Coini</div>
+            <div class="btn-final" onclick="showMegaFinal()" title="Yekun Mesaj">❤️</div>
+        </div>
+        
+        <div class="gift-list">
+            <button id="b1" class="btn-gift" onclick="unlock(10, 'b1', '<b>Əziz Xəyalə müəllimə,</b><br>Sizin dərsləriniz bizim üçün sadəcə məlumat bazası deyil, həm də gələcəyə açılan bir qapıdır. Göstərdiyiniz bitmək bilməyən səbir üçün Sizə sonsuz təşəkkür edirəm.')">💎 Xüsusi Təşəkkür (10 Coin)</button>
+            <button id="b2" class="btn-gift" onclick="unlock(20, 'b2', '<b>Mənim Ən Sevdiyim Müəlliməyə:</b><br>Siz bizə təkcə kitabları yox, həm də dürüstlüyü və çalışqanlığı öyrətdiniz. Sizinlə qürur duyuram!')">🌟 Müəllimimə Sevgi (20 Coin)</button>
+            <button id="b3" class="btn-gift" onclick="unlock(30, 'b3', '<b>Xəyalə Müəlliməyə Şeir Payı:</b><br>Elm dənizində gəmimiz Sizinlə üzər,<br>Zəhmətiniz hər çətinliyi mütləq düzər.<br>Xəyalə müəllimə, nur saçan çırağımızsız.')">📜 Qızıl Şeir Hədiyyəsi (30 Coin)</button>
+        </div>
+
+        <div id="display-msg"></div>
+    </div>
+</div>
+
+<div id="mega-overlay" class="mega-overlay">
+    <div class="mega-modal">
+        <h2>Səmimi Təşəkkürnamə</h2>
+        <p>"Hörmətli Xəyalə müəllimə, ayırdığınız vaxt, bizə verdiyiniz elm və bu sətirləri oxuduğunuz üçün Sizə dərindən təşəkkür edirəm. Yaxşı ki varsız, yaxşı ki bizim müəllimimizsiz!"</p>
+        <div style="margin-top: 40px; font-family: 'Orbitron'; color: #00d2ff; font-size: 20px;">
+            Dərin Hörmətlə: Abdulrəhman
+        </div>
+        <button class="btn-gift" style="width: 200px; margin-top: 30px; text-align: center;" onclick="location.reload()">Başa Qayıt</button>
+    </div>
+</div>
+
+<script>
+    let c = 60;
+    function init() {
+        document.getElementById('login-zone').style.display = 'none';
+        document.getElementById('main-zone').style.display = 'block';
+    }
+
+    function unlock(cost, id, html) {
+        if(c >= cost) {
+            c -= cost;
+            document.getElementById('coin-val').innerText = c;
+            document.getElementById(id).disabled = true;
+            document.getElementById(id).style.borderLeftColor = "#2ecc71";
+            document.getElementById(id).innerText += " (Göndərildi)";
+            
+            const m = document.getElementById('display-msg');
+            m.style.display = 'block';
+            m.innerHTML = html;
+        }
+    }
+
+    function showMegaFinal() {
+        document.getElementById('mega-overlay').style.display = 'flex';
+        for(let i=0; i<100; i++) {
+            let s = document.createElement('div');
+            s.style.position = 'fixed';
+            s.style.width = '2px';
+            s.style.height = '2px';
+            s.style.background = '#fff';
+            s.style.left = Math.random() * 100 + 'vw';
+            s.style.top = Math.random() * 100 + 'vh';
+            s.style.boxShadow = '0 0 10px #ff0080';
+            s.style.animation = 'fadeOut 2s forwards';
+            document.body.appendChild(s);
+            setTimeout(() => s.remove(), 2000);
+        }
+    }
+</script>
+
+</body>
+</html>
